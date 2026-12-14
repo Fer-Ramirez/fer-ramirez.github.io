@@ -1,0 +1,83 @@
+[← Back to Portfolio](../index.md)
+
+# Pharma Supply Chain Strategic Audit: Clinical Switch-Risk & Freight ROI
+**Quantifying regional hub bottlenecks, second-line therapy switch exposure, and freight consolidation ROI across `10,324` global health shipments.**
+
+`Python` · `Pandas` · `NumPy` · `Scikit-learn` · `Seaborn` · `Tableau (In Build)`
+
+| | |
+| :--- | :--- |
+| [Explore GitHub Repository](https://github.com/Fer-Ramirez/pharma-supply-chain-audit) | Tableau SCQA Dashboard *(In Build)* |
+
+---
+
+## Executive Summary
+
+> Auditing `10,324` global antiretroviral (ARV) and HIV diagnostic shipments (`2006–2015`, `43` countries, `73` vendors) revealed that `9.9%` of validated deliveries (`604` shipments) concentrate **`$303.9M`** in composite risk exposure—with **`84.0%` (`$255.2M`)** anchored in regional distribution centers (`From RDC`). Among shipments delayed beyond the critical `10`-day clinical threshold, **`88.9%` (`$77.36M`)** are first-line ARVs, creating an estimated **`$7.73M`** incremental liability from patient migration to `3.0x` costlier second-line regimens (`$3.48M–$16.25M` sensitivity range). Scenario modeling indicates that reducing delays by `3` days (`$1.63M` clinical savings) alongside consolidating `25%` of reactive air freight (`$2.15M` logistics savings) yields **`$3.78M`** in combined historical recovery.
+
+---
+
+## Business Question & Data Scope
+
+* **Business Question:** Where is delivery risk concentrated across global ARV/HRDT channels and vendors, what second-line therapy liability is associated with delays exceeding `10` days, and how much spend can be recovered through SLA improvements and air freight consolidation?
+* **Data Scope:** USAID SCMS Delivery History Dataset (`2006–2015`), comprising `10,324` raw records across `43` countries and `73` vendors, refined to **`6,126` validated shipments** (`df_model`) after auditing missing freight billing flags (`4,126` records / `39.97%`) and excluding `72` micro-value shipments (`< $100`).
+
+---
+
+## Key Insights
+
+1. **Systemic Hub Concentration Outweighs Isolated Vendor Defects (`$255.2M` in `From RDC`):**
+   `SCMS from RDC` accounts for `84.0%` of total value at risk (`444` `Critical`/`High` shipments). High-volume exposure is led by Nigeria (`$80.7M`), Zambia (`$61.0M`), and Mozambique (`$51.4M`)—driven largely by overland `Truck` delays into Mozambique (`20.48` avg days late) and Zambia (`18.32` days). Meanwhile, South Africa shows the highest chronic severity (`15.28%` critical) on `Direct Drop` commercial corridors (`Aurobindo`: `36.4` avg days late; `CIPLA`: `33.2` days), alongside a separate diagnostic (`HRDT`) bottleneck on `Orgenics → Nigeria` (`32.2` days).
+2. **Delivery Delays Compound into `$7.73M` in Clinical Switch-Risk Liability:**
+   First-line ARVs represent `88.9%` (`$77.36M`, `348` shipments) of volume delayed `> 10` days (`$61.64M` `From RDC`; `$15.72M` `Direct Drop`). Modeling a `5%` patient switch rate at a `3.0x` second-line cost multiplier yields `$7.73M` in incremental treatment costs, led by Mozambique (`$1.56M`), South Africa (`$1.51M`), Zambia (`$0.92M`), and Nigeria (`$0.91M`).
+3. **Targeted SLA & Freight Interventions Unlock `$3.78M` in Combined ROI:**
+   A `3`-day delay reduction rescues `56` shipments (`$16.29M`) from crossing the `10`-day threshold, avoiding **`$1.63M`** in second-line costs (`$0.68M–$2.36M` across `2–5` days). In `From RDC`, standard `Air` (`8.95%` freight rate) costs nearly triple `Truck` (`3.21%`); consolidating `25%` of the `$8.60M` reactive air pool (`freight ratio > 20%`) saves **`$2.15M`** (`$1.29M–$3.44M` across `15%–40%`).
+
+---
+
+## Recommendations — Action Plan
+
+| Pillar | Recommended Action | Owner / Horizon |
+| :--- | :--- | :--- |
+| **Regional Hub Buffers (`From RDC`)** | Recalibrate safety stock and dispatch buffers on overland corridors to Mozambique (`20.48` days late), Zambia (`18.32` days), and Nigeria (`$193.1M` combined risk). | Regional Supply Chain Ops (Immediate) |
+| **Air Freight Consolidation** | Consolidate reactive `Air` and `Air Charter` shipments (`freight ratio > 20%`) into scheduled air or `Truck` (`3.21%` rate) to capture `$2.15M` in freight savings. | Global Logistics & Procurement (Short-term) |
+| **Vendor SLA Governance (`Direct Drop`)** | Enforce corridor-level SLA penalties and quarterly reviews on `Aurobindo` and `CIPLA` (South Africa) and `Orgenics` HRDT (Nigeria). | Vendor Management (Short-term) |
+| **Early-Warning Deviation Alerts** | Trigger automated alerts at `5` days of schedule variance on priority ARV shipments before crossing the `10`-day clinical stockout threshold. | BI & Control Tower Analytics (Medium-term) |
+
+---
+
+## Methodology & Technical Process
+
+<details>
+<summary><strong>1. Data Engineering & Quality Audit (Python + Pandas)</strong></summary>
+<br>
+Audited <code>10,324</code> raw rows × <code>33</code> columns; validated numeric integrity (<code>0</code> negative values) and flagged <code>4,126</code> records (<code>39.97%</code>) without direct numeric freight costs via <code>freight_cost_status</code> traceability categories.
+</details>
+
+<details>
+<summary><strong>2. Feature Engineering & Winsorization (<code>df_model</code>, <code>n = 6,126</code>)</strong></summary>
+<br>
+Filtered to shipments with valid freight and <code>line_item_value >= $100</code> (removing <code>72</code> near-zero records / <code>1.16%</code>). Constructed <code>days_late</code> (mean <code>-6.02</code> days), winsorized at P1/P99 (<code>-125</code> to <code>+56</code> days), derived non-negative <code>delay_risk</code> (mean <code>2.0</code> days), and capped <code>freight_cost_ratio_capped</code> at P99 (<code>8.0064x</code>). Omitted true transit <code>lead_time</code> due to absent factory dispatch dates.
+</details>
+
+<details>
+<summary><strong>3. Composite Risk Scoring (Scikit-learn <code>MinMaxScaler</code>)</strong></summary>
+<br>
+Normalized risk inputs to <code>[0, 1]</code> and weighted <code>40%</code> <code>delay_risk_norm</code> + <code>40%</code> <code>value_norm</code> + <code>20%</code> <code>freight_ratio_norm</code>, classifying shipments into <code>Low</code> (<code>81.0%</code>), <code>Medium</code> (<code>9.1%</code>), <code>High</code> (<code>5.7%</code>), and <code>Critical</code> (<code>4.2%</code>).
+</details>
+
+<details>
+<summary><strong>4. Clinical Switch-Risk & Freight ROI Modeling</strong></summary>
+<br>
+Isolated <code>$77.36M</code> in first-line ARVs delayed <code>> 10</code> days (excluding <code>$9.69M</code> in HRDT diagnostics) and ran sensitivity matrices across switch rates (<code>3%–7%</code>), cost multipliers (<code>2.5x–4.0x</code>), SLA reductions (<code>2–5</code> days), and reactive air-pool consolidation (<code>15%–40%</code>).
+</details>
+
+<details>
+<summary><strong>5. Tableau SCQA Dashboard Architecture <em>(In Build)</em></strong></summary>
+<br>
+Structured a 3-page executive dashboard: <strong>P1</strong> Executive Risk Overview (KPIs, tiers, <code>From RDC</code> concentration) → <strong>P2</strong> Bottleneck & Corridor Diagnostics (country scatter, corridor heatmap, modal freight rates) → <strong>P3</strong> Interactive Switch-Risk & ROI Simulator (4 live parameters).
+</details>
+
+---
+
+[← Back to Portfolio](../index.md)
