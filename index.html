@@ -13,7 +13,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-  <!-- Navbar Fija -->
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
       <a href="#" class="font-bold text-slate-900 text-lg tracking-tight">
@@ -31,7 +30,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20 px-6">
     <div class="max-w-5xl mx-auto">
       <span class="inline-block bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-5">
@@ -57,7 +55,6 @@
     </div>
   </section>
 
-  <!-- About Me -->
   <section id="about" class="py-16 px-6 max-w-5xl mx-auto">
     <div class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-200">
       <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
@@ -74,11 +71,167 @@
     </div>
   </section>
 
-  <!-- Technical Toolkit -->
   <section id="skills" class="py-10 px-6 max-w-5xl mx-auto">
     <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
       <span class="w-2 h-6 bg-teal-600 rounded-full inline-block"></span> Technical Toolkit
     </h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <div class="text-teal-600 text-xl mb-3"><i class="fa-
+        <div class="text-teal-600 text-xl mb-3"><i class="fa-solid fa-code"></i></div>
+        <h3 class="font-semibold text-slate-900 mb-2">Data & Modeling</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Python, Pandas, NumPy, Scikit-learn, SciPy, SQL (PostgreSQL, DuckDB)</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-teal-600 text-xl mb-3"><i class="fa-solid fa-chart-line"></i></div>
+        <h3 class="font-semibold text-slate-900 mb-2">Analytics & ROI</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Revenue & Margin Analysis, Churn & Risk Scoring, A/B Testing, What-If Simulation</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-teal-600 text-xl mb-3"><i class="fa-solid fa-chart-pie"></i></div>
+        <h3 class="font-semibold text-slate-900 mb-2">Visualization & BI</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Tableau, Power BI, Seaborn, Matplotlib, SCQA Executive Storytelling</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-teal-600 text-xl mb-3"><i class="fa-solid fa-staff-snake"></i></div>
+        <h3 class="font-semibold text-slate-900 mb-2">Domain Expertise</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Pharma Operations, Healthcare Logistics, Commercial Strategy, Customer Retention</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="mb-10">
+      <h2 class="text-3xl font-bold text-slate-900 mb-2">Featured Case Studies</h2>
+      <p class="text-slate-600">Select a project to explore the executive summary, key insights, recommendations, and technical methodology.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+        <div>
+          <div class="h-3 bg-teal-600"></div>
+          <div class="p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded">
+              Healthcare Logistics & Risk
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">
+              Pharma Supply Chain Strategic Audit
+            </h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Audited <code class="bg-slate-100 px-1 rounded">10,324</code> global ARV/HRDT shipments to quantify regional hub bottlenecks, second-line therapy switch risk, and freight ROI.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-4">
+              <li><strong class="text-slate-900"><code>$303.9M</code> Value at Risk:</strong> <code>84.0%</code> concentrated in regional hubs (<code>From RDC</code>).</li>
+              <li><strong class="text-slate-900"><code>$7.73M</code> Switch Liability:</strong> First-line ARVs delayed <code>&gt; 10</code> days.</li>
+              <li><strong class="text-slate-900"><code>$3.78M</code> Combined ROI:</strong> <code>3</code>-day SLA cut + <code>25%</code> air freight consolidation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+          <a href="projects/pharma-supply-chain.html" class="text-sm font-semibold text-teal-700 hover:text-teal-900">
+            Read Case Study →
+          </a>
+          <a href="https://github.com/Fer-Ramirez/pharma-supply-chain-audit" target="_blank" class="text-slate-400 hover:text-slate-700" title="GitHub Repo">
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+        <div>
+          <div class="h-3 bg-indigo-600"></div>
+          <div class="p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded">
+              Predictive Churn & Revenue
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">
+              Strategic Retention Audit: $135M Risk
+            </h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Combined DuckDB segmentation and Random Forest modeling across <code class="bg-slate-100 px-1 rounded">440,832</code> accounts to isolate operational churn drivers.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-4">
+              <li><strong class="text-slate-900"><code>$135M</code> Exposed Revenue:</strong> <code>~48.6%</code> of total platform revenue lost to churn.</li>
+              <li><strong class="text-slate-900"><code>78%</code> Friction Weight:</strong> <code>Support Calls</code> (<code>47%</code>) & <code>Payment Delay</code> (<code>31%</code>).</li>
+              <li><strong class="text-slate-900"><code>100%</code> Monthly Churn:</strong> Contract length dictates baseline retention.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+          <a href="projects/fintech-churn.html" class="text-sm font-semibold text-indigo-700 hover:text-indigo-900">
+            Read Case Study →
+          </a>
+          <div class="flex items-center gap-3">
+            <a href="https://raw.githubusercontent.com/Fer-Ramirez/customer-churn-operations-analytics/main/Presentation/churn_analysis_slides.pdf" target="_blank" class="text-slate-400 hover:text-indigo-600" title="Executive Summary PDF">
+              <i class="fa-solid fa-file-pdf text-lg"></i>
+            </a>
+            <a href="https://github.com/Fer-Ramirez/customer-churn-operations-analytics" target="_blank" class="text-slate-400 hover:text-slate-700" title="GitHub Repo">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+        <div>
+          <div class="h-3 bg-amber-500"></div>
+          <div class="p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded">
+              Funnel & A/B Experimentation
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">
+              From Revenue to Retention: Funnel Audit
+            </h3>
+            <p class="text-sm text-slate-600 mb-4">
+              Evaluated <code class="bg-slate-100 px-1 rounded">$9.66M</code> in revenue (<code>30.5%</code> margin) across PostgreSQL funnels, cohorts, and a controlled checkout A/B test (<code>n = 9,906</code>).
+            </p>
+            <ul class="text-xs text-slate-700 space-y-2 border-t border-slate-100 pt-4">
+              <li><strong class="text-slate-900"><code>13.3%</code> Payment Drop-Off:</strong> Single friction step vs. <code>99.8%</code> post-payment close.</li>
+              <li><strong class="text-slate-900"><code>+3.80%</code> Checkout Lift:</strong> Redesigned UI estimates <code>~$92,800</code> per <code>10K</code> users.</li>
+              <li><strong class="text-slate-900"><code>1.5</code> Units/Order:</strong> Volume-dependent margin with cross-sell upside.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+          <a href="projects/rappiplus-funnel.html" class="text-sm font-semibold text-amber-700 hover:text-amber-900">
+            Read Case Study →
+          </a>
+          <div class="flex items-center gap-3">
+            <a href="https://public.tableau.com/views/RappiPlusBusinessPerformanceAnalysis/Historia1" target="_blank" class="text-slate-400 hover:text-amber-600" title="Interactive Tableau Dashboard">
+              <i class="fa-solid fa-chart-column text-lg"></i>
+            </a>
+            <a href="https://github.com/Fer-Ramirez/rappiplus-business-performance-analysis" target="_blank" class="text-slate-400 hover:text-slate-700" title="GitHub Repo">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-slate-900 text-slate-300 py-14 px-6 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-1">Open to BI & Analytics Opportunities</h2>
+        <p class="text-sm text-slate-400">Let's connect on healthcare analytics, commercial strategy, or data-driven operations.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-sm font-medium">
+        <a href="mailto:fer.ramirezm4@gmail.com" class="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2.5 rounded-lg transition">
+          <i class="fa-solid fa-envelope mr-2"></i>fer.ramirezm4@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/mariafernandaramirez-analytics/" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg transition">
+          <i class="fa-brands fa-linkedin mr-2"></i>LinkedIn
+        </a>
+        <a href="https://github.com/Fer-Ramirez" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg transition">
+          <i class="fa-brands fa-github mr-2"></i>GitHub
+        </a>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto border-t border-slate-800 mt-10 pt-6 text-xs text-slate-500 text-center">
+      © 2026 María Fernanda Ramírez, PhD. Built with HTML &amp; Tailwind CSS.
+    </div>
+  </footer>
+
+</body>
+</html>
