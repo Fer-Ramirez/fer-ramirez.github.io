@@ -1,83 +1,222 @@
-[← Back to Portfolio](../index.md)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma Supply Chain Strategic Audit | Fernanda Ramírez, PhD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body class="text-slate-700 antialiased">
 
-# Pharma Supply Chain Strategic Audit: Clinical Switch-Risk & Freight ROI
-**Quantifying regional hub bottlenecks, second-line therapy switch exposure, and freight consolidation ROI across `10,324` global health shipments.**
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-50 bg-teal-950/95 backdrop-blur shadow-md">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="../index.html" class="text-sm font-semibold text-teal-100 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+      </a>
+      <a href="../index.html" class="font-serif text-white hidden sm:block">Fernanda Ramírez<span class="text-teal-300">, PhD</span></a>
+      <span class="eyebrow text-teal-300">Case Study 01 / 03</span>
+    </div>
+  </header>
 
-`Python` · `Pandas` · `NumPy` · `Scikit-learn` · `Seaborn` · `Tableau (In Build)`
+  <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
 
-| | |
-| :--- | :--- |
-| [Explore GitHub Repository](https://github.com/Fer-Ramirez/pharma-supply-chain-audit) | Tableau SCQA Dashboard *(In Build)* |
+    <!-- 1. Header & Action Links -->
+    <section>
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+        Python · Pandas · NumPy · Scikit-learn · Seaborn · Tableau (In Build)
+      </span>
+      <h1 class="text-3xl md:text-5xl font-semibold text-teal-950 mt-4 mb-3">
+        Pharma Supply Chain Strategic Audit: Clinical Switch-Risk &amp; Freight ROI
+      </h1>
+      <p class="text-lg text-slate-600 mb-6">
+        Quantifying regional hub bottlenecks, second-line therapy switch exposure, and freight consolidation ROI across <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-base">10,324</code> global health shipments.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://github.com/Fer-Ramirez/pharma-supply-chain-audit" target="_blank" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition flex items-center gap-2">
+          <i class="fa-brands fa-github"></i> Explore GitHub Repository
+        </a>
+        <span class="bg-teal-100 text-teal-800 text-sm font-medium px-5 py-2.5 rounded-lg flex items-center gap-2">
+          <i class="fa-solid fa-chart-column"></i> Tableau SCQA Dashboard <em>(In Build)</em>
+        </span>
+      </div>
+    </section>
 
----
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Value at Risk</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">$303.9M</p>
+        <p class="text-xs text-slate-500 mt-1"><code>604</code> shipments (<code>9.9%</code>)</p>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Hub Concentration</p>
+        <p class="text-2xl font-bold text-teal-600 mt-1">84.0%</p>
+        <p class="text-xs text-slate-500 mt-1"><code>$255.2M</code> in <code>From RDC</code></p>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Switch Liability</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">$7.73M</p>
+        <p class="text-xs text-slate-500 mt-1">First-line ARVs <code>&gt; 10</code> days late</p>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Combined ROI</p>
+        <p class="text-2xl font-bold text-teal-600 mt-1">$3.78M</p>
+        <p class="text-xs text-slate-500 mt-1"><code>3</code>-day SLA + <code>25%</code> air consolidation</p>
+      </div>
+    </section>
 
-## Executive Summary
+    <!-- 2. Executive Summary -->
+    <section class="bg-slate-900 text-slate-100 rounded-2xl p-8 shadow-sm border-l-4 border-teal-400">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-teal-300 mb-3">Executive Summary</h2>
+      <p class="leading-relaxed text-slate-200">
+        Auditing <code>10,324</code> global antiretroviral (ARV) and HIV diagnostic shipments (<code>2006–2015</code>, <code>43</code> countries, <code>73</code> vendors) revealed that <code>9.9%</code> of validated deliveries (<code>604</code> shipments) concentrate <strong><code>$303.9M</code></strong> in composite risk exposure—with <strong><code>84.0%</code> (<code>$255.2M</code>)</strong> anchored in regional distribution centers (<code>From RDC</code>). Among shipments delayed beyond the critical <code>10</code>-day clinical threshold, <strong><code>88.9%</code> (<code>$77.36M</code>)</strong> are first-line ARVs, creating an estimated <strong><code>$7.73M</code></strong> incremental liability from patient migration to <code>3.0x</code> costlier second-line regimens (<code>$3.48M–$16.25M</code> sensitivity range). Scenario modeling indicates that reducing delays by <code>3</code> days (<code>$1.63M</code> clinical savings) alongside consolidating <code>25%</code> of reactive air freight (<code>$2.15M</code> logistics savings) yields <strong><code>$3.78M</code></strong> in combined historical recovery.
+      </p>
+    </section>
 
-> Auditing `10,324` global antiretroviral (ARV) and HIV diagnostic shipments (`2006–2015`, `43` countries, `73` vendors) revealed that `9.9%` of validated deliveries (`604` shipments) concentrate **`$303.9M`** in composite risk exposure—with **`84.0%` (`$255.2M`)** anchored in regional distribution centers (`From RDC`). Among shipments delayed beyond the critical `10`-day clinical threshold, **`88.9%` (`$77.36M`)** are first-line ARVs, creating an estimated **`$7.73M`** incremental liability from patient migration to `3.0x` costlier second-line regimens (`$3.48M–$16.25M` sensitivity range). Scenario modeling indicates that reducing delays by `3` days (`$1.63M` clinical savings) alongside consolidating `25%` of reactive air freight (`$2.15M` logistics savings) yields **`$3.78M`** in combined historical recovery.
+    <!-- 3. Business Question & Data Scope -->
+    <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Business Question &amp; Data Scope</h2>
+      <p class="text-slate-600 leading-relaxed">
+        <strong class="text-slate-900">Business Question:</strong> Where is delivery risk concentrated across global ARV/HRDT channels and vendors, what second-line therapy liability is associated with delays exceeding <code>10</code> days, and how much spend can be recovered through SLA improvements and air freight consolidation?
+      </p>
+      <p class="text-slate-600 leading-relaxed">
+        <strong class="text-slate-900">Data Scope:</strong> USAID SCMS Delivery History Dataset (<code>2006–2015</code>), comprising <code>10,324</code> raw records across <code>43</code> countries and <code>73</code> vendors, refined to <strong><code>6,126</code> validated shipments</strong> (<code>df_model</code>) after auditing missing freight billing flags (<code>4,126</code> records / <code>39.97%</code>) and excluding <code>72</code> micro-value shipments (<code>&lt; $100</code>).
+      </p>
+    </section>
 
----
+    <!-- 4. Key Insights -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Key Insights</h2>
+      <div class="grid grid-cols-1 gap-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-2">1. Systemic Hub Concentration Outweighs Isolated Vendor Defects (<code>$255.2M</code> in <code>From RDC</code>)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <code>SCMS from RDC</code> accounts for <code>84.0%</code> of total value at risk (<code>444</code> <code>Critical</code>/<code>High</code> shipments). High-volume exposure is led by Nigeria (<code>$80.7M</code>), Zambia (<code>$61.0M</code>), and Mozambique (<code>$51.4M</code>)—driven largely by overland <code>Truck</code> delays into Mozambique (<code>20.48</code> avg days late) and Zambia (<code>18.32</code> days). Meanwhile, South Africa shows the highest chronic severity (<code>15.28%</code> critical) on <code>Direct Drop</code> commercial corridors (<code>Aurobindo</code>: <code>36.4</code> avg days late; <code>CIPLA</code>: <code>33.2</code> days), alongside a separate diagnostic (<code>HRDT</code>) bottleneck on <code>Orgenics → Nigeria</code> (<code>32.2</code> days).
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-2">2. Delivery Delays Compound into <code>$7.73M</code> in Clinical Switch-Risk Liability</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            First-line ARVs represent <code>88.9%</code> (<code>$77.36M</code>, <code>348</code> shipments) of volume delayed <code>&gt; 10</code> days (<code>$61.64M</code> <code>From RDC</code>; <code>$15.72M</code> <code>Direct Drop</code>). Modeling a <code>5%</code> patient switch rate at a <code>3.0x</code> second-line cost multiplier yields <code>$7.73M</code> in incremental treatment costs, led by Mozambique (<code>$1.56M</code>), South Africa (<code>$1.51M</code>), Zambia (<code>$0.92M</code>), and Nigeria (<code>$0.91M</code>).
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-2">3. Targeted SLA &amp; Freight Interventions Unlock <code>$3.78M</code> in Combined ROI</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            A <code>3</code>-day delay reduction rescues <code>56</code> shipments (<code>$16.29M</code>) from crossing the <code>10</code>-day threshold, avoiding <strong><code>$1.63M</code></strong> in second-line costs (<code>$0.68M–$2.36M</code> across <code>2–5</code> days). In <code>From RDC</code>, standard <code>Air</code> (<code>8.95%</code> freight rate) costs nearly triple <code>Truck</code> (<code>3.21%</code>); consolidating <code>25%</code> of the <code>$8.60M</code> reactive air pool (<code>freight ratio &gt; 20%</code>) saves <strong><code>$2.15M</code></strong> (<code>$1.29M–$3.44M</code> across <code>15%–40%</code>).
+          </p>
+        </div>
+      </div>
+    </section>
 
-## Business Question & Data Scope
+    <!-- 5. Recommendations Table -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900">Recommendations — Action Plan</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="px-6 py-3.5">Pillar</th>
+              <th class="px-6 py-3.5">Recommended Action</th>
+              <th class="px-6 py-3.5">Owner / Horizon</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tr>
+              <td class="px-6 py-4 font-semibold text-slate-900">Regional Hub Buffers (<code>From RDC</code>)</td>
+              <td class="px-6 py-4">Recalibrate safety stock and dispatch buffers on overland corridors to Mozambique (<code>20.48</code> days late), Zambia (<code>18.32</code> days), and Nigeria (<code>$193.1M</code> combined risk).</td>
+              <td class="px-6 py-4">Regional Supply Chain Ops (Immediate)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold text-slate-900">Air Freight Consolidation</td>
+              <td class="px-6 py-4">Consolidate reactive <code>Air</code> and <code>Air Charter</code> shipments (<code>freight ratio &gt; 20%</code>) into scheduled air or <code>Truck</code> (<code>3.21%</code> rate) to capture <code>$2.15M</code> in freight savings.</td>
+              <td class="px-6 py-4">Global Logistics &amp; Procurement (Short-term)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold text-slate-900">Vendor SLA Governance (<code>Direct Drop</code>)</td>
+              <td class="px-6 py-4">Enforce corridor-level SLA penalties and quarterly reviews on <code>Aurobindo</code> and <code>CIPLA</code> (South Africa) and <code>Orgenics</code> HRDT (Nigeria).</td>
+              <td class="px-6 py-4">Vendor Management (Short-term)</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-semibold text-slate-900">Early-Warning Deviation Alerts</td>
+              <td class="px-6 py-4">Trigger automated alerts at <code>5</code> days of schedule variance on priority ARV shipments before crossing the <code>10</code>-day clinical stockout threshold.</td>
+              <td class="px-6 py-4">BI &amp; Control Tower Analytics (Medium-term)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-* **Business Question:** Where is delivery risk concentrated across global ARV/HRDT channels and vendors, what second-line therapy liability is associated with delays exceeding `10` days, and how much spend can be recovered through SLA improvements and air freight consolidation?
-* **Data Scope:** USAID SCMS Delivery History Dataset (`2006–2015`), comprising `10,324` raw records across `43` countries and `73` vendors, refined to **`6,126` validated shipments** (`df_model`) after auditing missing freight billing flags (`4,126` records / `39.97%`) and excluding `72` micro-value shipments (`< $100`).
+    <!-- 6. Technical Methodology (Collapsibles) -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">Methodology &amp; Technical Process</h2>
 
----
+      <details class="bg-white rounded-xl border border-slate-200 p-5 group">
+        <summary class="font-semibold text-slate-900 cursor-pointer flex justify-between items-center">
+          <span>1. Data Engineering &amp; Quality Audit (Python + Pandas)</span>
+          <span class="text-teal-600 text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Audited <code>10,324</code> raw rows × <code>33</code> columns; validated numeric integrity (<code>0</code> negative values) and flagged <code>4,126</code> records (<code>39.97%</code>) without direct numeric freight costs via <code>freight_cost_status</code> traceability categories.
+        </p>
+      </details>
 
-## Key Insights
+      <details class="bg-white rounded-xl border border-slate-200 p-5 group">
+        <summary class="font-semibold text-slate-900 cursor-pointer flex justify-between items-center">
+          <span>2. Feature Engineering &amp; Winsorization (<code>df_model</code>, <code>n = 6,126</code>)</span>
+          <span class="text-teal-600 text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Filtered to shipments with valid freight and <code>line_item_value &gt;= $100</code> (removing <code>72</code> near-zero records / <code>1.16%</code>). Constructed <code>days_late</code> (mean <code>-6.02</code> days), winsorized at P1/P99 (<code>-125</code> to <code>+56</code> days), derived non-negative <code>delay_risk</code> (mean <code>2.0</code> days), and capped <code>freight_cost_ratio_capped</code> at P99 (<code>8.0064x</code>). Omitted true transit <code>lead_time</code> due to absent factory dispatch dates.
+        </p>
+      </details>
 
-1. **Systemic Hub Concentration Outweighs Isolated Vendor Defects (`$255.2M` in `From RDC`):**
-   `SCMS from RDC` accounts for `84.0%` of total value at risk (`444` `Critical`/`High` shipments). High-volume exposure is led by Nigeria (`$80.7M`), Zambia (`$61.0M`), and Mozambique (`$51.4M`)—driven largely by overland `Truck` delays into Mozambique (`20.48` avg days late) and Zambia (`18.32` days). Meanwhile, South Africa shows the highest chronic severity (`15.28%` critical) on `Direct Drop` commercial corridors (`Aurobindo`: `36.4` avg days late; `CIPLA`: `33.2` days), alongside a separate diagnostic (`HRDT`) bottleneck on `Orgenics → Nigeria` (`32.2` days).
-2. **Delivery Delays Compound into `$7.73M` in Clinical Switch-Risk Liability:**
-   First-line ARVs represent `88.9%` (`$77.36M`, `348` shipments) of volume delayed `> 10` days (`$61.64M` `From RDC`; `$15.72M` `Direct Drop`). Modeling a `5%` patient switch rate at a `3.0x` second-line cost multiplier yields `$7.73M` in incremental treatment costs, led by Mozambique (`$1.56M`), South Africa (`$1.51M`), Zambia (`$0.92M`), and Nigeria (`$0.91M`).
-3. **Targeted SLA & Freight Interventions Unlock `$3.78M` in Combined ROI:**
-   A `3`-day delay reduction rescues `56` shipments (`$16.29M`) from crossing the `10`-day threshold, avoiding **`$1.63M`** in second-line costs (`$0.68M–$2.36M` across `2–5` days). In `From RDC`, standard `Air` (`8.95%` freight rate) costs nearly triple `Truck` (`3.21%`); consolidating `25%` of the `$8.60M` reactive air pool (`freight ratio > 20%`) saves **`$2.15M`** (`$1.29M–$3.44M` across `15%–40%`).
+      <details class="bg-white rounded-xl border border-slate-200 p-5 group">
+        <summary class="font-semibold text-slate-900 cursor-pointer flex justify-between items-center">
+          <span>3. Composite Risk Scoring (Scikit-learn <code>MinMaxScaler</code>)</span>
+          <span class="text-teal-600 text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Normalized risk inputs to <code>[0, 1]</code> and weighted <code>40%</code> <code>delay_risk_norm</code> + <code>40%</code> <code>value_norm</code> + <code>20%</code> <code>freight_ratio_norm</code>, classifying shipments into <code>Low</code> (<code>81.0%</code>), <code>Medium</code> (<code>9.1%</code>), <code>High</code> (<code>5.7%</code>), and <code>Critical</code> (<code>4.2%</code>).
+        </p>
+      </details>
 
----
+      <details class="bg-white rounded-xl border border-slate-200 p-5 group">
+        <summary class="font-semibold text-slate-900 cursor-pointer flex justify-between items-center">
+          <span>4. Clinical Switch-Risk &amp; Freight ROI Modeling</span>
+          <span class="text-teal-600 text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Isolated <code>$77.36M</code> in first-line ARVs delayed <code>&gt; 10</code> days (excluding <code>$9.69M</code> in HRDT diagnostics) and ran sensitivity matrices across switch rates (<code>3%–7%</code>), cost multipliers (<code>2.5x–4.0x</code>), SLA reductions (<code>2–5</code> days), and reactive air-pool consolidation (<code>15%–40%</code>).
+        </p>
+      </details>
 
-## Recommendations — Action Plan
+      <details class="bg-white rounded-xl border border-slate-200 p-5 group">
+        <summary class="font-semibold text-slate-900 cursor-pointer flex justify-between items-center">
+          <span>5. Tableau SCQA Dashboard Architecture <em>(In Build)</em></span>
+          <span class="text-teal-600 text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Structured a 3-page executive dashboard: <strong>P1</strong> Executive Risk Overview (KPIs, tiers, <code>From RDC</code> concentration) → <strong>P2</strong> Bottleneck &amp; Corridor Diagnostics (country scatter, corridor heatmap, modal freight rates) → <strong>P3</strong> Interactive Switch-Risk &amp; ROI Simulator (4 live parameters).
+        </p>
+      </details>
+    </section>
 
-| Pillar | Recommended Action | Owner / Horizon |
-| :--- | :--- | :--- |
-| **Regional Hub Buffers (`From RDC`)** | Recalibrate safety stock and dispatch buffers on overland corridors to Mozambique (`20.48` days late), Zambia (`18.32` days), and Nigeria (`$193.1M` combined risk). | Regional Supply Chain Ops (Immediate) |
-| **Air Freight Consolidation** | Consolidate reactive `Air` and `Air Charter` shipments (`freight ratio > 20%`) into scheduled air or `Truck` (`3.21%` rate) to capture `$2.15M` in freight savings. | Global Logistics & Procurement (Short-term) |
-| **Vendor SLA Governance (`Direct Drop`)** | Enforce corridor-level SLA penalties and quarterly reviews on `Aurobindo` and `CIPLA` (South Africa) and `Orgenics` HRDT (Nigeria). | Vendor Management (Short-term) |
-| **Early-Warning Deviation Alerts** | Trigger automated alerts at `5` days of schedule variance on priority ARV shipments before crossing the `10`-day clinical stockout threshold. | BI & Control Tower Analytics (Medium-term) |
+  </main>
 
----
+  <footer class="bg-teal-950 py-8 px-6 mt-12">
+    <div class="max-w-4xl mx-auto flex justify-between items-center text-sm text-teal-200/80">
+      <a href="../index.html" class="font-semibold text-teal-100 hover:text-white">← Back to Portfolio</a>
+      <span>María Fernanda Ramírez, PhD</span>
+    </div>
+  </footer>
 
-## Methodology & Technical Process
-
-<details>
-<summary><strong>1. Data Engineering & Quality Audit (Python + Pandas)</strong></summary>
-<br>
-Audited <code>10,324</code> raw rows × <code>33</code> columns; validated numeric integrity (<code>0</code> negative values) and flagged <code>4,126</code> records (<code>39.97%</code>) without direct numeric freight costs via <code>freight_cost_status</code> traceability categories.
-</details>
-
-<details>
-<summary><strong>2. Feature Engineering & Winsorization (<code>df_model</code>, <code>n = 6,126</code>)</strong></summary>
-<br>
-Filtered to shipments with valid freight and <code>line_item_value >= $100</code> (removing <code>72</code> near-zero records / <code>1.16%</code>). Constructed <code>days_late</code> (mean <code>-6.02</code> days), winsorized at P1/P99 (<code>-125</code> to <code>+56</code> days), derived non-negative <code>delay_risk</code> (mean <code>2.0</code> days), and capped <code>freight_cost_ratio_capped</code> at P99 (<code>8.0064x</code>). Omitted true transit <code>lead_time</code> due to absent factory dispatch dates.
-</details>
-
-<details>
-<summary><strong>3. Composite Risk Scoring (Scikit-learn <code>MinMaxScaler</code>)</strong></summary>
-<br>
-Normalized risk inputs to <code>[0, 1]</code> and weighted <code>40%</code> <code>delay_risk_norm</code> + <code>40%</code> <code>value_norm</code> + <code>20%</code> <code>freight_ratio_norm</code>, classifying shipments into <code>Low</code> (<code>81.0%</code>), <code>Medium</code> (<code>9.1%</code>), <code>High</code> (<code>5.7%</code>), and <code>Critical</code> (<code>4.2%</code>).
-</details>
-
-<details>
-<summary><strong>4. Clinical Switch-Risk & Freight ROI Modeling</strong></summary>
-<br>
-Isolated <code>$77.36M</code> in first-line ARVs delayed <code>> 10</code> days (excluding <code>$9.69M</code> in HRDT diagnostics) and ran sensitivity matrices across switch rates (<code>3%–7%</code>), cost multipliers (<code>2.5x–4.0x</code>), SLA reductions (<code>2–5</code> days), and reactive air-pool consolidation (<code>15%–40%</code>).
-</details>
-
-<details>
-<summary><strong>5. Tableau SCQA Dashboard Architecture <em>(In Build)</em></strong></summary>
-<br>
-Structured a 3-page executive dashboard: <strong>P1</strong> Executive Risk Overview (KPIs, tiers, <code>From RDC</code> concentration) → <strong>P2</strong> Bottleneck & Corridor Diagnostics (country scatter, corridor heatmap, modal freight rates) → <strong>P3</strong> Interactive Switch-Risk & ROI Simulator (4 live parameters).
-</details>
-
----
-
-[← Back to Portfolio](../index.md)
+</body>
+</html>
